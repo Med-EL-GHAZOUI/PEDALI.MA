@@ -2,6 +2,38 @@
 
 Plateforme Big Data pour un service de mobilite partagee (projet en binome).
 
+## Description du projet
+
+Pedali.ma est un service fictif de velos, velos electriques et trottinettes en libre-service, deploye dans quatre villes
+marocaines (Casablanca, Rabat, Marrakech, Tanger) avec 400 stations. Chaque trajet genere des evenements (reservation,
+deverrouillage, fin de trajet, annulation, panne) qui arrivent en continu et en grand volume.
+
+Ce projet construit la chaine de traitement de ces donnees, de l'ingestion a l'analyse :
+
+- **Ingestion** : un producteur Kafka rejoue ou simule le flux d'evenements (retards, doublons et pannes inclus).
+- **Traitement distribue** : Apache Spark sur un cluster (1 Master, 2 Workers) avec RDD, DataFrames, Spark SQL et UDF.
+- **Streaming** : Spark Structured Streaming lit le topic Kafka, avec watermark pour gerer les evenements en retard.
+- **Stockage en couches** : lac de donnees MinIO (S3) organise en Bronze (brut), Silver (nettoye) et Gold (indicateurs)
+  au format Delta Lake, avec reprise apres arret grace aux checkpoints.
+- **Analyse de graphes** : le reseau de stations modelise avec GraphFrames et GraphX (degres, soldes nets, PageRank,
+  corridors) pour reperer les stations a reequilibrer.
+
+```
+Producteur  ->  Kafka  ->  Spark Structured Streaming  ->  MinIO : Bronze -> Silver -> Gold (Delta)
+(evenements)   (topic trips)                                                      |
+                                                                  GraphFrames / GraphX (analyse du reseau)
+```
+
+| Jalon | Contenu | Branche |
+|---|---|---|
+| Jalon 1 | Parties 1 a 3 : environnement, RDD, DataFrames / SQL / UDF, export Parquet | `jalon1` |
+| Jalon 2 | Parties 4 a 6 : streaming Kafka, pipeline Bronze / Silver / Gold (Delta), graphes | `jalon2` |
+
+Technologies : Apache Spark 3.5, Kafka (KRaft), Delta Lake, MinIO, GraphFrames, GraphX (Scala), Docker Compose, Jupyter, Python 3.11.
+
+Organisation du depot : `data/` (generation et validation des donnees), `producer/` (producteur Kafka), `pipeline/` (traitements Spark),
+`graphframes/` et `graphx/` (graphes), `notebooks/` (Jupyter), `docker/` (cluster), `tests/`, `reports/` (preuves d'execution) et `docs/`.
+
 ## Repartition
 
 | | Personne 1 | Personne 2 |
