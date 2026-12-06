@@ -1,0 +1,463 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(jalon1.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(preambule.tex
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/base\size11.clo))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/lm\lmodern.sty)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
+*************************************
+* Local config file bblopts.cfg used
+*
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.cfg)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/fr\babe
+l-french.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/babel-french\french.
+ldf
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/babel-french\french3
+.ldf)))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/carlisle\scalefnt.sty)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg)
+)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.
+cfg)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.de
+f))) (C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
+)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx
+)) (C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+For additional information on amsmath, use the `?' option.
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty)
+)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty)
+ (C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty)
+ (C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/makecell\makecell.sty
+)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty)
+ (C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
+)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\titlesec.sty)
+ (C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty))
+ (C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/setspace\setspace.sty)
+
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcolorbox.st
+y
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz
+.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.s
+ty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfuti
+l-common.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfuti
+l-latex.def)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs
+.code.tex
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex
+)))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore
+.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys
+.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfs
+ys.code.tex
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkey
+s.code.tex
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkey
+slibraryfiltered.code.tex))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.
+cfg)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfs
+ys-pdftex.def
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfs
+ys-common-pdf.def)))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfs
+yssoftpath.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfs
+ysprotocol.code.tex))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfco
+re.code.tex
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.cod
+e.tex
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil
+.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathpars
+er.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunc
+tions.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunc
+tions.basic.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunc
+tions.trigonometric.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunc
+tions.random.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunc
+tions.comparison.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunc
+tions.base.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunc
+tions.round.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunc
+tions.misc.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunc
+tions.integerarithmetics.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc
+.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloa
+t.code.tex))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code
+.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfco
+repoints.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfco
+repathconstruct.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfco
+repathusage.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfco
+rescopes.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfco
+regraphicstate.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfco
+retransformations.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfco
+requick.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfco
+reobjects.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfco
+repathprocessing.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfco
+rearrows.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfco
+reshade.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfco
+reimage.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfco
+reexternal.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfco
+relayers.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfco
+retransparency.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfco
+repatterns.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfco
+rerdf.code.tex)))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodul
+eshapes.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodul
+eplot.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfc
+omp-version-0-65.sty)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfc
+omp-version-1-18.sty))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.s
+ty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.
+sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkey
+s.code.tex))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.cod
+e.tex))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor
+.code.tex))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/ti
+kz\tikz.code.tex
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflib
+raryplothandlers.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodul
+ematrix.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/ti
+kz/libraries\tikzlibrarytopaths.code.tex)))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tools\verbatim.sty)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/environ\environ.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/trimspaces\trimspaces.
+sty))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty)
+
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbraster.co
+de.tex
+Library (tcolorbox): 'tcbraster.code.tex' version '6.9.0'
+)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbskins.cod
+e.tex
+Library (tcolorbox): 'tcbskins.code.tex' version '6.9.0'
+
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tikzfill\tikzfill.imag
+e.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tikzfill\tikzlibraryfi
+ll.image.code.tex))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbskinsjigs
+aw.code.tex
+Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '6.9.0'
+))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbbreakable
+.code.tex
+Library (tcolorbox): 'tcbbreakable.code.tex' version '6.9.0'
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/pdfcol\pdfcol.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty)
+
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.
+sty)))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbhooks.cod
+e.tex
+Library (tcolorbox): 'tcbhooks.code.tex' version '6.9.0'
+)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbtheorems.
+code.tex
+Library (tcolorbox): 'tcbtheorems.code.tex' version '6.9.0'
+)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbfitting.c
+ode.tex
+Library (tcolorbox): 'tcbfitting.code.tex' version '6.9.0'
+)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcblistingsu
+tf8.code.tex
+Library (tcolorbox): 'tcblistingsutf8.code.tex' version '6.9.0'
+
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcblistings.
+code.tex
+Library (tcolorbox): 'tcblistings.code.tex' version '6.9.0'
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstpatch.sty)
+ (C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty)
+ (C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cfg
+))
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcblistingsc
+ore.code.tex
+Library (tcolorbox): 'tcblistingscore.code.tex' version '6.9.0'
+
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbprocessin
+g.code.tex
+Library (tcolorbox): 'tcbprocessing.code.tex' version '6.9.0'
+)))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/listingsutf8\listingsu
+tf8.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmd
+s.sty)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.
+sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.
+sty))))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbexternal.
+code.tex
+Library (tcolorbox): 'tcbexternal.code.tex' version '6.9.0'
+)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbmagazine.
+code.tex
+Library (tcolorbox): 'tcbmagazine.code.tex' version '6.9.0'
+)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbvignette.
+code.tex
+Library (tcolorbox): 'tcbvignette.code.tex' version '6.9.0'
+
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/ti
+kz/libraries\tikzlibraryfadings.code.tex
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflib
+raryfadings.code.tex)))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbposter.co
+de.tex
+Library (tcolorbox): 'tcbposter.code.tex' version '6.9.0'
+))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.st
+y
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-pd
+ftex.def)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.cf
+g)) (C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflib
+raryarrows.meta.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/ti
+kz/libraries\tikzlibrarypositioning.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/ti
+kz/libraries\tikzlibraryshapes.geometric.code.tex
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes
+\pgflibraryshapes.geometric.code.tex))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/ti
+kz/libraries\tikzlibraryfit.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/ti
+kz/libraries\tikzlibrarybackgrounds.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/ti
+kz/libraries\tikzlibrarycalc.code.tex)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.st
+y)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefin
+ekeys.sty)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty)
+
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\getti
+tlestring.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.st
+y)))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcal
+c.sty)))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfi
+lecheck.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\unique
+counter.sty))))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pd
+ftex.def) (jalon1.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.m
+kii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-
+base.sty
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.
+cfg))
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-cmr.cfg)
+(jalon1.out) (jalon1.out)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd)
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg)
+[1{C:/Users/Victus/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/V
+ictus/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc} <./figures/lo
+go_emsi.png (PNG copy)> <./figures/logo_honoris.png (PNG copy)>] (jalon1.toc)
+pdfTeX warning (ext4): destination with the same identifier (name{page.i}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.13 \clearpage
+                [1]
+(C:\Users\Victus\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd)
+
+Package hyperref Warning: The anchor of a bookmark and its parent's must not
+(hyperref)                be the same. Added a new anchor on input line 30.
+
+
+Overfull \hbox (4.6283pt too wide) in paragraph at lines 46--47
+[]\T1/lmr/m/n/10.95 (-20) Le fi-chier \T1/lmtt/m/n/10.95 trips_history.jsonl \T
+1/lmr/m/n/10.95 (-20) contient \T1/lmr/bx/n/10.95 (-20) 50000 évé-ne-ments\T1/l
+mr/m/n/10.95 (-20) , un par chan-ge-ment d'état (\T1/lmtt/m/n/10.95 RESERVED\T1
+/lmr/m/n/10.95 (-20) ,
+
+Overfull \hbox (39.63084pt too wide) in paragraph at lines 46--47
+\T1/lmtt/m/n/10.95 status\T1/lmr/m/n/10.95 (-20) , \T1/lmtt/m/n/10.95 duration_
+s\T1/lmr/m/n/10.95 (-20) , \T1/lmtt/m/n/10.95 distance_km\T1/lmr/m/n/10.95 (-20
+) , \T1/lmtt/m/n/10.95 battery_pct\T1/lmr/m/n/10.95 (-20) , \T1/lmtt/m/n/10.95 
+price_mad \T1/lmr/m/n/10.95 (-20) et \T1/lmtt/m/n/10.95 event_time\T1/lmr/m/n/1
+0.95 (-20) . Le ré-fé-ren-tiel \T1/lmtt/m/n/10.95 stations.json
+[1]
+
+LaTeX Font Warning: Font shape `T1/lmr/bx/sc' undefined
+(Font)              using `T1/lmr/bx/n' instead on input line 73.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 107--107
+[]|\T1/lmr/m/n/10 (+20) SparkSession /
+[2{C:/Users/Victus/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.e
+nc} <./figures/p2_spark_master_2_workers.png (PNG copy)>]
+Overfull \hbox (6.23227pt too wide) in paragraph at lines 125--126
+[]\T1/lmr/m/n/10.95 (-20) L'historique est co-pié dans Mi-nIO (\T1/lmtt/m/n/10.
+95 scripts/load_history.sh\T1/lmr/m/n/10.95 (-20) , vers \T1/lmtt/m/n/10.95 s3a
+://lake/bronze/history/\T1/lmr/m/n/10.95 (-20) )
+
+Overfull \hbox (4.53857pt too wide) in paragraph at lines 125--126
+\T1/lmr/m/n/10.95 (-20) puis lu avec \T1/lmtt/m/n/10.95 sc.textFile() \T1/lmr/m
+/n/10.95 (-20) et \T1/lmtt/m/n/10.95 json.loads \T1/lmr/m/n/10.95 (-20) (\T1/lm
+tt/m/n/10.95 pipeline/rdd_analysis.py\T1/lmr/m/n/10.95 (-20) , no-te-book \T1/l
+mtt/m/n/10.95 02_rdd.ipynb\T1/lmr/m/n/10.95 (-20) ).
+
+Overfull \hbox (12.64891pt too wide) in paragraph at lines 152--153
+[]\T1/lmr/m/n/10.95 (-20) Le li-neage (\T1/lmtt/m/n/10.95 toDebugString()\T1/lm
+r/m/n/10.95 (-20) , \T1/lmtt/m/n/10.95 reports/rdd_dag_stages.txt\T1/lmr/m/n/10
+.95 (-20) ) est : \T1/lmtt/m/n/10.95 textFile $\OMS/lmsy/m/n/10.95 !$ \T1/lmtt/
+m/n/10.95 map $\OMS/lmsy/m/n/10.95 !$ \T1/lmtt/m/n/10.95 reduceByKey
+
+Overfull \hbox (18.74765pt too wide) in paragraph at lines 152--153
+\T1/lmtt/m/n/10.95 reduceByKey\T1/lmr/m/n/10.95 (-20) , \T1/lmtt/m/n/10.95 aggr
+egateByKey\T1/lmr/m/n/10.95 (-20) , \T1/lmtt/m/n/10.95 mapValues\T1/lmr/m/n/10.
+95 (-20) ) ; seules les ac-tions (\T1/lmtt/m/n/10.95 count\T1/lmr/m/n/10.95 (-2
+0) , \T1/lmtt/m/n/10.95 first\T1/lmr/m/n/10.95 (-20) , \T1/lmtt/m/n/10.95 colle
+ct\T1/lmr/m/n/10.95 (-20) , \T1/lmtt/m/n/10.95 collectAsMap\T1/lmr/m/n/10.95 (-
+20) ,
+[3] [4 <./figures/jalon1_rdd_dag_stages.jpg>]
+Overfull \hbox (63.81453pt too wide) in paragraph at lines 207--208
+[]\T1/lmr/bx/n/10.95 (-20) plan phy-sique \T1/lmr/m/n/10.95 (-20) : \T1/lmtt/m/
+n/10.95 BroadcastHashJoin\T1/lmr/m/n/10.95 (-20) , car les 400 sta-tions (77Ko)
+ sont sous \T1/lmtt/m/n/10.95 autoBroadcastJoinThreshold
+
+Overfull \hbox (112.03532pt too wide) in paragraph at lines 230--231
+[]\T1/lmr/m/n/10.95 (-20) Les évé-ne-ments net-toyés (dé-dou-blon-nés), avec la
+ co-lonne \T1/lmtt/m/n/10.95 trip_band\T1/lmr/m/n/10.95 (-20) , sont écrits dan
+s \T1/lmtt/m/n/10.95 s3a://lake/silver/trips_history/\T1/lmr/m/n/10.95 (-20) ,
+[5{C:/Users/Victus/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.e
+nc}{C:/Users/Victus/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}
+]
+Underfull \hbox (badness 10000) in paragraph at lines 241--242
+[]|\T1/lmtt/m/n/10 screenshots/p2_spark_master_2_workers.png\T1/lmr/m/n/10 (+20
+) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 242--243
+[]|\T1/lmtt/m/n/10 screenshots/jalon1_rdd_dag_stages.jpg\T1/lmr/m/n/10 (+20) ,
+[6] (jalon1.aux)
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+ )
+(see the transcript file for additional information)<C:/Users/Victus/AppData/Lo
+cal/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/Victus/AppData/L
+ocal/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/Victus/AppData/
+Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx8.pfb><C:/Users/Victus/AppData/
+Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx9.pfb><C:/Users/Victus/AppData/
+Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/Victus/AppData
+/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/Victus/AppData
+/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/Victus/AppData
+/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/Victus/AppData/
+Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/Victus/AppData/L
+ocal/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/Victus/AppData/
+Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/Victus/AppData
+/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/Victus/AppDat
+a/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/Victus/AppDa
+ta/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt9.pfb>
+Output written on jalon1.pdf (8 pages, 574052 bytes).
+Transcript written on jalon1.log.

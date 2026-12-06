@@ -38,6 +38,7 @@ bash ../tests/check_storage.sh
 |---|---|
 | Spark (Jupyter) | 3.5.3 (a aligner sur le cluster) |
 | MinIO | RELEASE.2024-10-13 |
+| Delta Lake / GraphFrames / Kafka | a documenter (Personnes 1 et 2) |
 
 ## Preuves a capturer (dossier screenshots/)
 

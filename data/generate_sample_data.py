@@ -5,7 +5,7 @@ Produit :
   data/trips_history.jsonl   un trajet JSON par ligne
 
 Schema suppose (a confirmer avec le sujet, voir docs/schema_donnees.md).
-Scenarios injectes :
+Scenarios injectes (Partie 6) :
   - station qui se vide     : S01 (Casablanca) perd des velos en continu
   - boucle touristique      : S05 -> S06 -> S07 -> S05 (Marrakech)
   - flux pendulaires        : S10 (residentiel) -> S11 (affaires) le matin, inverse le soir
