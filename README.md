@@ -34,6 +34,26 @@ Technologies : Apache Spark 3.5, Kafka (KRaft), Delta Lake, MinIO, GraphFrames, 
 Organisation du depot : `data/` (generation et validation des donnees), `producer/` (producteur Kafka), `pipeline/` (traitements Spark),
 `graphframes/` et `graphx/` (graphes), `notebooks/` (Jupyter), `docker/` (cluster), `tests/`, `reports/` (preuves d'execution) et `docs/`.
 
+## Organisation en binome et branches
+
+Le projet est realise en binome. Chaque membre a sa propre branche Git, a cote de `main` et des branches de jalon :
+
+| Branche | Role |
+|---|---|
+| `main` | Version stable et partagee : le code est fusionne ici apres revue |
+| `personne1` | Travail de la Personne 1 (Data Engineering) |
+| `personne2` | Travail de la Personne 2 (Data Analytics) |
+| `jalon1`, `jalon2` | Livrables rendus pour chaque jalon |
+
+**Pourquoi une branche par personne ?**
+
+- **Travailler en parallele** sans se marcher dessus : la Personne 1 construit l'infrastructure et le pipeline pendant que la
+  Personne 2 prepare les donnees, la validation et l'analyse des graphes.
+- **Garder `main` propre** : seul du code relu et fonctionnel y arrive, ce qui evite de casser le cluster ou les notebooks de l'autre.
+- **Eviter les conflits de fusion** : chacun modifie ses propres fichiers, et les points communs (schemas, chemins MinIO) sont definis ensemble.
+- **Tracer la contribution de chacun** : l'historique de chaque branche montre ce que chaque membre a realise.
+- **Relire le travail de l'autre** avant de fusionner dans `main`, comme dans une equipe de data engineering.
+
 ## Repartition
 
 | | Personne 1 | Personne 2 |
