@@ -83,7 +83,7 @@ Interfaces : Spark Master http://localhost:8080 - Jupyter http://localhost:8888 
 - [Schema des donnees](docs/schema_donnees.md)
 - [Cluster : DAG, stages, RDD](docs/partie_cluster_dag.md)
 - Parties 4 a 6 (streaming, Delta Lake, graphes) : voir [le rapport du jalon 2](docs/rapport_jalon2.pdf), les docstrings de `pipeline/` et `graphframes/`, et les preuves de `reports/`
-- [Rapport de projet (PDF, 5 pages)](docs/rapport_pedali.pdf)
+- [Rapport de mini-projet (PDF)](docs/Rapport_Mini_Projet_PEDALI.pdf)
 - [Scenario de soutenance](docs/soutenance_demo.md)
 
 ## Jalon 1 (Parties 1 a 3)
