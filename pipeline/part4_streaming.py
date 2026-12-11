@@ -25,8 +25,8 @@ from pyspark.sql import functions as F
 
 KAFKA = os.environ.get("KAFKA_SERVERS", "kafka:9092")
 TOPIC = os.environ.get("KAFKA_TOPIC", "trips")
-BRONZE_RAW = "s3a://lake/bronze/trips_raw"
-CKPT = "s3a://lake/checkpoints"
+BRONZE_RAW = os.environ.get("BRONZE_RAW", "s3a://lake/bronze/trips_raw")
+CKPT = os.environ.get("CHECKPOINT_ROOT", "s3a://lake/checkpoints")
 TRIGGER = "5 seconds"
 
 

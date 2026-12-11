@@ -62,7 +62,9 @@ d5 = json.loads(e5.detail)
 print(f"1. Station qui se vide : S-CAS-005 solde net {e5.value:.2f}/jour = {d5['ratio_capacite']:.0%} de sa capacite ({d5['capacity']} bornes) -> RETROUVE")
 rec = of("recommandations")
 for ent, r in rec.iterrows():
-    print(f"   recommandation : {ent} ({json.loads(r.detail)['niveau']}, a {json.loads(r.detail)['distance_km']} km)")
+    d = json.loads(r.detail)
+    if d["station"] == "S-CAS-005" and d["moment"] == "jour":
+        print(f"   transfert camion : {ent} ({r.value:.2f} vehicules/jour, {d['niveau']}, a {d['distance_km']} km)")
 loops = of("boucles_3").sort_values("value", ascending=False).head(1)
 print(f"2. Boucle touristique : boucle n°1 = {loops.index[0]} ({int(loops.iloc[0].value)} trajets) ; les 3 stations sont de type tourisme a Marrakech -> RETROUVE")
 corr = of("corridors").sort_values("value", ascending=False).head(3)

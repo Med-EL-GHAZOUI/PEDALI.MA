@@ -4,3 +4,11 @@ __pycache__/
 *.parquet
 spark-warehouse/
 data/trips_history.jsonl
+
+# Fichiers générés par LaTeX
+docs/rapport/build/
+docs/rapport/*.aux
+docs/rapport/*.log
+docs/rapport/*.out
+docs/rapport/*.toc
+docs/rapport/*.synctex.gz

@@ -3,7 +3,7 @@
 // Entree : exports Parquet de graphframes/graph_analysis.py (s3a://lake/gold/graph_export/{sommets,aretes}),
 // donc GraphX et GraphFrames travaillent sur exactement le meme graphe. Sommets = stations, aretes = trajets
 // termines agreges par couple (attribut = nombre de trajets).
-// Calculs : degres, PageRank (non pondere et pondere), connectedComponents, ShortestPaths vers deux gares de reference.
+// Calculs : degres, PageRank (non pondere et pondere), connectedComponents, ShortestPaths vers la gare principale de chaque ville.
 // Sortie : s3a://lake/gold/graph_analysis/ (mode append, partitionne par city et result_type).
 //
 // Execution (Spark 3.5.3, Scala 2.12) : voir graphx/README.md et scripts/run_graphx.sh.
@@ -84,11 +84,11 @@ object GraphAnalysis {
       println(s"composante $c : ${ms.length} stations (${cities})")
     }
 
-    // --- Plus courts chemins (nombre de sauts) vers la gare la plus connectee de Casablanca et de Marrakech
+    // --- Plus courts chemins (nombre de sauts) vers la gare la plus connectee de chaque ville
     val deg = degrees.map(d => (d._1, d._3 + d._4)).toMap
     val gares = graph.vertices.map { case (vid, (sid, _, city, zone)) => (sid, city, zone) }.collect()
-      .filter(g => g._3 == "gare" && Seq("Casablanca", "Marrakech").contains(g._2))
-    val landmarks = Seq("Casablanca", "Marrakech").map(c => gares.filter(_._2 == c).maxBy(g => deg.getOrElse(g._1, 0))._1)
+      .filter(_._3 == "gare")
+    val landmarks = Seq("Casablanca", "Marrakech", "Rabat", "Tanger").map(c => gares.filter(_._2 == c).maxBy(g => deg.getOrElse(g._1, 0))._1)
     val lmIds = landmarks.map(bId.value(_))
     println(s"\n== Plus courts chemins (sauts) vers ${landmarks.mkString(", ")} ==")
     val sp = timed("ShortestPaths") { ShortestPaths.run(graph, lmIds).vertices.collect().toMap }

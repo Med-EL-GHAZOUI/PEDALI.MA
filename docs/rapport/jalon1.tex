@@ -81,6 +81,12 @@ Le script \code{tests/check_storage.sh} exécute \textbf{7 contrôles} (MinIO, b
 \caption{Spark Master (port 8080) : deux Workers \code{ALIVE}, 2 c\oe urs et 2\,Go chacun.\label{fig:master}}
 \end{figure}
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth,trim=0 380 0 0,clip]{p2_minio_bucket_lake.png}
+\caption{Console MinIO : le bucket \code{lake} à sa création (Partie 1).}
+\end{figure}
+
 \subsection{SparkSession et rôle des composants}
 
 \begin{table}[H]
@@ -174,24 +180,25 @@ Les deux fichiers sont lus avec un \textbf{schéma explicite} (\code{StructType}
 
 \subsection{Jointure avec le référentiel des stations}
 
-La jointure sur la station de départ donne le nombre de trajets terminés par type de zone et par ville.
+La jointure sur la station de départ donne le nombre de trajets terminés et le chiffre d'affaires (MAD) par type de zone et par ville.
 
 \begin{table}[H]
-\centering\small
-\begin{tabular}{@{}lrrrr@{}}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
-\textbf{Type de zone} & \textbf{Casablanca} & \textbf{Marrakech} & \textbf{Rabat} & \textbf{Tanger}\\
+ & \multicolumn{2}{c}{\textbf{Casablanca}} & \multicolumn{2}{c}{\textbf{Marrakech}} & \multicolumn{2}{c}{\textbf{Rabat}} & \multicolumn{2}{c}{\textbf{Tanger}}\\
+\textbf{Type de zone} & Trajets & CA & Trajets & CA & Trajets & CA & Trajets & CA\\
 \midrule
-résidentiel & 1\,943 & 1\,158 & 1\,419 & 1\,133\\
-centre d'affaires & 966 & 609 & 662 & 669\\
-commercial & 589 & 413 & 134 & 343\\
-tourisme & 562 & 882 & 112 & 92\\
-université & 467 & 377 & 333 & 108\\
-plage & 465 & -- & 129 & 366\\
-gare & 276 & 180 & 242 & 251\\
+résidentiel & 1\,943 & 27\,781 & 1\,158 & 16\,630 & 1\,419 & 20\,233 & 1\,133 & 16\,232\\
+centre d'affaires & 966 & 13\,832 & 609 & 8\,619 & 662 & 9\,579 & 669 & 9\,670\\
+commercial & 589 & 8\,331 & 413 & 5\,942 & 134 & 1\,936 & 343 & 4\,965\\
+tourisme & 562 & 8\,108 & 882 & 12\,730 & 112 & 1\,565 & 92 & 1\,350\\
+université & 467 & 6\,793 & 377 & 5\,418 & 333 & 4\,793 & 108 & 1\,625\\
+plage & 465 & 6\,638 & -- & -- & 129 & 1\,874 & 366 & 5\,239\\
+gare & 276 & 3\,947 & 180 & 2\,620 & 242 & 3\,494 & 251 & 3\,519\\
 \bottomrule
 \end{tabular}
-\caption{Trajets terminés par type de zone de départ (somme par ville = trajets du tableau précédent).}
+\caption{Trajets terminés et chiffre d'affaires (MAD) par type de zone de départ et par ville.}
 \end{table}
 
 \subsection{UDF et expressions natives}
@@ -206,6 +213,40 @@ Sur la jointure suivie d'une agrégation (\chemin{reports/jalon1_explain_true.tx
 \item \textbf{plan optimisé par Catalyst} : élagage des colonnes (seules \code{start_station}, \code{city}, \code{price_mad}, \code{zone_type} sont conservées) et \code{isnotnull} ajouté sur les clés de jointure ;
 \item \textbf{plan physique} : \code{BroadcastHashJoin}, car les 400 stations (77\,Ko) sont sous le seuil \code{autoBroadcastJoinThreshold} (10\,Mo). Avec le seuil à $-1$, Spark choisit \code{SortMergeJoin}, qui ajoute deux shuffles (partitionnement par clé puis tri des deux côtés).
 \end{itemize}
+
+\begin{encadre}[bleu]{Sortie de explain(True) : plan physique (extrait)}
+{\scriptsize\linespread{0.9}\selectfont
+\begin{verbatim}
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[city#22, zone_type#4], functions=[count(1), sum(price_mad#27)], output=[city#22, 
+   +- Exchange hashpartitioning(city#22, zone_type#4, 8), ENSURE_REQUIREMENTS, [plan_id=136]
+      +- HashAggregate(keys=[city#22, zone_type#4], functions=[partial_count(1), partial_sum(price_mad#2
+         +- Project [city#22, price_mad#27, zone_type#4]
+            +- BroadcastHashJoin [start_station#20], [start_station#574], Inner, BuildRight, false
+               :- Filter isnotnull(start_station#20)
+
+# avec autoBroadcastJoinThreshold = -1 :
++- SortMergeJoin [start_station#20], [start_station#574], Inner
+\end{verbatim}
+}
+\end{encadre}
+
+\subsection{DAG et plan SQL dans la Spark UI}
+
+Les captures ci-dessous datent du \textbf{16/11/2026} et proviennent d'une première exécution sur un \textbf{jeu d'essai antérieur} (17\,945 trajets lus, 12 stations). Leurs volumes diffèrent donc des chiffres de ce rapport ; la forme du plan reste celle décrite plus haut : \code{BroadcastExchange} des stations, \code{BroadcastHashJoin}, puis agrégation en deux temps séparés par un shuffle (\code{Exchange}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\textwidth]{jalon1_p3_dag_16nov.png}
+\caption{Spark UI (jeu d'essai) : DAG du job~4, le premier stage étant réutilisé (\code{skipped}).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.40\textheight]{jalon1_p3_sql_16nov.png}
+\caption{Onglet SQL (jeu d'essai) : \code{BroadcastHashJoin} entre trajets et stations.}
+\end{figure}
 
 \subsection{RDD, DataFrame et Dataset}
 
@@ -240,7 +281,8 @@ Les événements nettoyés (dédoublonnés), avec la colonne \code{trip_band}, s
 \midrule
 Spark Master avec 2 Workers, bucket \code{lake} & \chemin{screenshots/p2_spark_master_2_workers.png}, \chemin{p2_minio_bucket_lake.png}\\
 DAG et stages Spark UI (Partie 2) & \chemin{screenshots/jalon1_rdd_dag_stages.jpg}, \chemin{jalon1_rdd_spark_ui_jobs.jpg}\\
-Sortie de \code{explain(True)} (Partie 3) & \chemin{reports/jalon1_explain_true.txt}\\
+Sortie de \code{explain(True)} (Partie 3) & encadré en Partie 3, \chemin{reports/jalon1_explain_true.txt}\\
+DAG et plan SQL (Partie 3) & \chemin{screenshots/p2_spark_ui_dag_stages.png}, \chemin{p2_spark_ui_sql_plan.png}\\
 Parquet partitionné dans MinIO & \chemin{reports/jalon1_minio_ls.txt}\\
 Résultats des notebooks 02, 02b, 03, 03b & \code{notebooks/}, \chemin{reports/jalon1_*.txt}\\
 \bottomrule
@@ -250,9 +292,9 @@ Résultats des notebooks 02, 02b, 03, 03b & \code{notebooks/}, \chemin{reports/j
 
 \textbf{Limites.}
 \begin{itemize}
+\item Les captures Spark UI de la Partie 3 portent sur un jeu d'essai antérieur, pas sur les 50\,000 événements.
 \item Les chiffres viennent de données générées d'après le sujet ; ils sont à recalculer avec les fichiers officiels de l'enseignante.
 \item \code{--n 50000} est interprété comme un nombre d'\textit{événements} (et non de trajets).
-\item La capture de l'onglet SQL de la Spark UI n'a pas été refaite après le changement de données : le plan est fourni en texte.
 \end{itemize}
 
 \textbf{Répartition du binôme.} Personne~1 (Data Engineering) : environnement Docker, SparkSession, chargement MinIO, RDD, DataFrames, SQL, UDF et Parquet. Personne~2 (Data Analytics) : étude et schéma des données, validation indépendante (Python pur, RDD, DataFrame), jointures et analyse du plan Catalyst, comparaison RDD/DataFrame. Le rapport et le README sont communs.
@@ -265,7 +307,7 @@ Le jalon 1 livre un cluster Spark reproductible (1 Master, 2 Workers, MinIO, Kaf
 
 Le jalon 2 ajoute le streaming depuis Kafka, le pipeline Bronze/Silver/Gold avec Delta Lake et l'analyse du réseau de stations avec GraphFrames et GraphX.
 
-\section*{Bibliographie}
+\renewcommand{\refname}{Bibliographie}
 \addcontentsline{toc}{section}{Bibliographie}
 \begin{thebibliography}{9}\small
 \bibitem{rdd} M. Zaharia et al., \textit{Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing}, NSDI, 2012.

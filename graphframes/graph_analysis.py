@@ -100,23 +100,55 @@ def haversine(lat1, lon1, lat2, lon2):
     return 12742 * math.asin(math.sqrt(a))
 
 
-def recommend(bal, vertices, alert: float, urgent: float):
-    """Stations a reapprovisionner (solde negatif) -> station cible la plus proche ayant un excedent (solde positif), meme ville."""
+def recommend(bal, bal_p, pr, edges, vertices, alert: float, urgent: float, peak: float, corridor: int):
+    """Transferts proposes aux camions : source (station qui a des vehicules en trop) -> cible (station qui en manque).
+
+    Quatre criteres explicites :
+      1. solde net journalier / capacite : alerte >= alert, urgence >= urgent ;
+      2. solde net d'une periode (matin, journee, soir) / capacite >= peak : desequilibre de pointe ;
+      3. PageRank : une station parmi les 10 premieres de sa ville est marquee prioritaire ;
+      4. corridor : nombre de trajets du corridor le plus frequente touchant la station (signale si >= corridor).
+    La quantite deplacee est repartie sur les stations donneuses les plus proches de la meme ville.
+    """
     import pandas as pd
-    pdf = bal.toPandas()
-    pdf["niveau"] = pdf["ratio_capacite"].apply(lambda r: "urgence" if r >= urgent else "alerte" if r >= alert else "ok")
-    sources = pdf[(pdf.solde_jour < 0) & (pdf.niveau != "ok")].sort_values("ratio_capacite", ascending=False)
-    sinks = pdf[(pdf.solde_jour > 0)]
+    day = bal.toPandas().assign(moment="jour")
+    per = bal_p.toPandas().rename(columns={"period": "moment"})
+    rank = pr.toPandas()
+    rank["rang_pr"] = rank.groupby("city")["rank"].rank(ascending=False, method="first").astype(int)
+    rang = dict(zip(rank.id, rank.rang_pr))
+    corr = {}
+    for e in edges.select("src", "dst", "trajets").collect():
+        for sid in (e.src, e.dst):
+            corr[sid] = max(corr.get(sid, 0), e.trajets)
     coords = {r.id: (r.latitude, r.longitude) for r in vertices.collect()}
+
+    def niveau(r):
+        if r.moment == "jour":
+            return "urgence" if r.ratio_capacite >= urgent else "alerte" if r.ratio_capacite >= alert else None
+        return "pointe" if r.ratio_capacite >= peak else None
+
     rows = []
-    for _, s in sources.iterrows():
-        cands = sinks[(sinks.city == s.city) & (sinks.solde_jour > 0)]
-        if cands.empty:
-            continue
-        d = cands.apply(lambda c: haversine(*coords[s.id], *coords[c.id]), axis=1)
-        t = cands.assign(distance_km=d).sort_values(["distance_km", "solde_jour"], ascending=[True, False]).iloc[0]
-        rows.append({"source": s.id, "cible": t.id, "city": s.city, "niveau": s.niveau, "solde_source_jour": float(s.solde_jour),
-                     "ratio_capacite": float(s.ratio_capacite), "solde_cible_jour": float(t.solde_jour), "distance_km": round(float(t.distance_km), 2)})
+    for moment, pdf in [("jour", day), ("matin", per[per.moment == "matin"]), ("journee", per[per.moment == "journee"]), ("soir", per[per.moment == "soir"])]:
+        flagged = pdf.assign(niveau=pdf.apply(niveau, axis=1)).dropna(subset=["niveau"]).sort_values("ratio_capacite", ascending=False)
+        for _, s in flagged.iterrows():
+            vide = s.solde_jour < 0                                   # la station se vide : on lui apporte des vehicules
+            others = pdf[(pdf.city == s.city) & (pdf.id != s.id) & ((pdf.solde_jour > 0) if vide else (pdf.solde_jour < 0))].copy()
+            others["distance_km"] = [haversine(*coords[s.id], *coords[i]) for i in others.id]
+            reste = abs(float(s.solde_jour))
+            for _, o in others.sort_values(["distance_km", "id"]).iterrows():
+                q = min(reste, abs(float(o.solde_jour)))
+                if q < 0.1:
+                    continue
+                source, cible = (o.id, s.id) if vide else (s.id, o.id)
+                rows.append({"source": source, "cible": cible, "station": s.id, "action": "reapprovisionner" if vide else "delester",
+                             "city": s.city, "moment": moment, "niveau": s.niveau, "vehicules_jour": round(q, 2),
+                             "solde_station_jour": float(s.solde_jour), "ratio_capacite": float(s.ratio_capacite),
+                             "distance_km": round(float(o.distance_km), 2), "rang_pagerank_ville": int(rang.get(s.id, 0)),
+                             "prioritaire": bool(rang.get(s.id, 999) <= 10), "trajets_corridor_max": int(corr.get(s.id, 0)),
+                             "corridor_frequent": bool(corr.get(s.id, 0) >= corridor)})
+                reste -= q
+                if reste < 0.1:
+                    break
     return pd.DataFrame(rows)
 
 
@@ -138,6 +170,8 @@ def main():
     ap.add_argument("--days", type=int, default=30)
     ap.add_argument("--alert", type=float, default=0.30, help="alerte : |solde net journalier| / capacite")
     ap.add_argument("--urgent", type=float, default=0.50, help="urgence : |solde net journalier| / capacite")
+    ap.add_argument("--peak", type=float, default=0.10, help="pointe : |solde d'une periode, par jour| / capacite")
+    ap.add_argument("--corridor", type=int, default=30, help="corridor tres frequente : nombre de trajets sur la periode")
     args = ap.parse_args()
 
     spark = get_spark("pedali-graphframes")
@@ -207,10 +241,11 @@ def main():
     piv.show(truncate=False)
 
     # ---- recommandation
-    rec = recommend(bal, vertices, args.alert, args.urgent)
+    rec = recommend(bal, bal_p, pr, edges, vertices, args.alert, args.urgent, args.peak, args.corridor)
     rec_sdf = spark.createDataFrame(rec) if len(rec) else None
-    print(f"== Recommandations de reequilibrage (alerte >= {args.alert:.0%}, urgence >= {args.urgent:.0%} de la capacite par jour) : {len(rec)} couples ==")
-    print(rec.sort_values("ratio_capacite", ascending=False).head(15).to_string(index=False) if len(rec) else "aucun")
+    print(f"== Transferts proposes (alerte >= {args.alert:.0%}, urgence >= {args.urgent:.0%} par jour ; pointe >= {args.peak:.0%} par periode) : {len(rec)} ==")
+    print(rec[["moment", "niveau", "action", "source", "cible", "vehicules_jour", "ratio_capacite", "distance_km", "rang_pagerank_ville",
+               "trajets_corridor_max"]].to_string(index=False) if len(rec) else "aucun")
 
     # ---- ecriture dans gold/graph_analysis (city x result_type)
     parts = {
@@ -223,8 +258,9 @@ def main():
         "boucles_3": (tri, F.concat_ws("->", tri.a, tri.b, tri.c, tri.a), "total", ["a_b", "b_c", "c_a"]),
     }
     if rec_sdf is not None:
-        parts["recommandations"] = (rec_sdf, F.concat_ws("->", rec_sdf.source, rec_sdf.cible), "ratio_capacite",
-                                    ["niveau", "solde_source_jour", "solde_cible_jour", "distance_km"])
+        parts["recommandations"] = (rec_sdf, F.concat_ws("->", rec_sdf.source, rec_sdf.cible), "vehicules_jour",
+                                    ["station", "action", "moment", "niveau", "ratio_capacite", "solde_station_jour", "distance_km", "rang_pagerank_ville",
+                                     "prioritaire", "trajets_corridor_max", "corridor_frequent"])
     out = long_format(spark, parts)
     out.write.mode("overwrite").partitionBy("city", "result_type").parquet(ANALYSIS)
     print(f"\nResultats ecrits dans {ANALYSIS} (partitionne par city et result_type) : {spark.read.parquet(ANALYSIS).count()} lignes")

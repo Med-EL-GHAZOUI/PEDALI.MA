@@ -42,7 +42,7 @@ def plot_city(city: str, vertices, edges, analysis, min_trips: int):
     lim = max(abs(min(colors)), abs(max(colors)), 1e-9)
     sc = ax.scatter(v.longitude, v.latitude, s=sizes, c=colors, cmap="coolwarm_r", vmin=-lim, vmax=lim,
                     edgecolors="black", linewidths=0.4, zorder=3)
-    for sid in set(rec.entity.str.split("->").str[0]):
+    for sid in sorted({json.loads(d)["station"] for d in rec.detail if json.loads(d)["moment"] == "jour"}):
         if sid in v.index:
             ax.scatter([v.loc[sid].longitude], [v.loc[sid].latitude], s=520, facecolors="none", edgecolors="#c0392b", linewidths=2, zorder=4)
             ax.annotate(sid, (v.loc[sid].longitude, v.loc[sid].latitude), xytext=(6, 8), textcoords="offset points", fontsize=8, color="#c0392b", weight="bold")
