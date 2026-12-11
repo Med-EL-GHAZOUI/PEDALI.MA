@@ -7,11 +7,13 @@ Les stations a reequilibrer (recommandations) sont entourees et annotees.
 Usage (Jupyter) : python graphframes/plot_network.py [Marrakech Casablanca ...]
 Sortie : reports/graph_exports/reseau_<ville>.png
 """
+import os
 import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/jovyan/work/pipeline")
+WORK = os.environ.get("PEDALI_WORK", "/home/jovyan/work")   # racine du projet dans le conteneur Jupyter
+sys.path.insert(0, os.path.join(WORK, "pipeline"))
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -20,7 +22,7 @@ from pedali_spark import get_spark
 from pyspark.sql import functions as F
 
 LAKE = "s3a://lake"
-OUT = Path("/home/jovyan/work/reports/graph_exports")
+OUT = Path(os.environ.get("GRAPH_EXPORTS_DIR", "/home/jovyan/work/reports/graph_exports"))
 
 
 def plot_city(city: str, vertices, edges, analysis, min_trips: int):

@@ -2,10 +2,12 @@
 
 Usage (Jupyter) : python tests/pipeline_evidence.py
 """
+import os
 import sys
 
-sys.path.insert(0, "/home/jovyan/work/pipeline")
-sys.path.insert(0, "/home/jovyan/work/data")
+WORK = os.environ.get("PEDALI_WORK", "/home/jovyan/work")   # racine du projet dans le conteneur Jupyter
+sys.path.insert(0, os.path.join(WORK, "pipeline"))
+sys.path.insert(0, os.path.join(WORK, "data"))
 import medallion as md
 from pedali_spark import get_spark
 from pyspark.sql import functions as F

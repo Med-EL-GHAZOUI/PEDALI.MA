@@ -9,20 +9,22 @@ Silver, meme queryId avant/apres, Silver ne perd aucune ligne deja ecrite. Sorti
 
 Usage (Jupyter) : python tests/check_pipeline_restart.py [--phase1 10000] [--phase2 6000] [--rate 50]
 """
+import os
 import argparse
 import json
 import subprocess
 import sys
 import time
 
-sys.path.insert(0, "/home/jovyan/work/pipeline")
-sys.path.insert(0, "/home/jovyan/work/data")
+WORK = os.environ.get("PEDALI_WORK", "/home/jovyan/work")   # racine du projet dans le conteneur Jupyter
+sys.path.insert(0, os.path.join(WORK, "pipeline"))
+sys.path.insert(0, os.path.join(WORK, "data"))
 import medallion as md
 import part4_streaming as p4
 from pedali_spark import get_spark
 from pyspark.sql import functions as F
 
-PRODUCER = ["python", "/home/jovyan/work/producer/producer.py", "--mode", "kafka", "--bootstrap", "kafka:9092", "--n", "50000"]
+PRODUCER = ["python", os.path.join(WORK, "producer/producer.py"), "--mode", "kafka", "--bootstrap", "kafka:9092", "--n", "50000"]
 
 
 def produce(skip: int, limit: int, rate: float):

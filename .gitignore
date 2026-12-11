@@ -12,3 +12,6 @@ docs/rapport/*.log
 docs/rapport/*.out
 docs/rapport/*.toc
 docs/rapport/*.synctex.gz
+
+# PDF compiles dans docs/rapport/ : la version rendue est copiee dans docs/rapport_*.pdf
+docs/rapport/*.pdf

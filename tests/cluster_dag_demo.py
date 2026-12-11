@@ -3,7 +3,8 @@ import os
 import sys
 import time
 
-sys.path.insert(0, "/home/jovyan/work/data")
+WORK = os.environ.get("PEDALI_WORK", "/home/jovyan/work")   # racine du projet dans le conteneur Jupyter
+sys.path.insert(0, os.path.join(WORK, "data"))
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 

@@ -10,12 +10,14 @@ en retard de 15 minutes a ete ecarte.
 
 Usage (Jupyter) : python tests/check_watermark.py
 """
+import os
 import json
 import sys
 import time
 
-sys.path.insert(0, "/home/jovyan/work/pipeline")
-sys.path.insert(0, "/home/jovyan/work/data")
+WORK = os.environ.get("PEDALI_WORK", "/home/jovyan/work")   # racine du projet dans le conteneur Jupyter
+sys.path.insert(0, os.path.join(WORK, "pipeline"))
+sys.path.insert(0, os.path.join(WORK, "data"))
 from kafka import KafkaProducer
 from kafka.admin import KafkaAdminClient, NewTopic
 from pedali_spark import get_spark

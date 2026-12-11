@@ -6,6 +6,7 @@
   4. ecriture du resultat nettoye en Parquet : s3a://lake/silver/trips_history/ partitionne par city
   5. explain(True) sur la jointure : plan logique, plan optimise Catalyst, strategie de jointure physique
 """
+import os
 import sys
 import time
 
@@ -13,7 +14,8 @@ from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 from pyspark.sql.types import StringType
 
-sys.path.insert(0, "/home/jovyan/work/data")
+WORK = os.environ.get("PEDALI_WORK", "/home/jovyan/work")   # racine du projet dans le conteneur Jupyter
+sys.path.insert(0, os.path.join(WORK, "data"))
 from pedali_schema import clean_trips, read_stations, read_trips
 
 BASE = "s3a://lake/bronze/history"

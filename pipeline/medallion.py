@@ -17,13 +17,15 @@ Kafka enregistres dans le checkpoint (source rejouable), avec l'etat de dedoublo
 
 Usage (Jupyter / cluster) : python pipeline/medallion.py --seconds 300
 """
+import os
 import argparse
 import json
 import sys
 import time
 
-sys.path.insert(0, "/home/jovyan/work/data")
-sys.path.insert(0, "/home/jovyan/work/pipeline")
+WORK = os.environ.get("PEDALI_WORK", "/home/jovyan/work")   # racine du projet dans le conteneur Jupyter
+sys.path.insert(0, os.path.join(WORK, "data"))
+sys.path.insert(0, os.path.join(WORK, "pipeline"))
 import part4_streaming as p4
 from df_analysis import trip_band_native
 from pedali_schema import read_stations

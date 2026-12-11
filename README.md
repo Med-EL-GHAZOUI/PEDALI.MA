@@ -24,57 +24,41 @@ Producteur  ->  Kafka  ->  Spark Structured Streaming  ->  MinIO : Bronze -> Sil
                                                                   GraphFrames / GraphX (analyse du reseau)
 ```
 
-| Jalon | Contenu | Branche |
+| Jalon | Contenu | Rapport |
 |---|---|---|
-| Jalon 1 | Parties 1 a 3 : environnement, RDD, DataFrames / SQL / UDF, export Parquet | `jalon1` |
-| Jalon 2 | Parties 4 a 6 : streaming Kafka, pipeline Bronze / Silver / Gold (Delta), graphes | `jalon2` |
+| Jalon 1 | Parties 1 a 3 : environnement, RDD, DataFrames / SQL / UDF, export Parquet | [docs/rapport_jalon1.pdf](docs/rapport_jalon1.pdf) |
+| Jalon 2 | Parties 4 a 6 : streaming Kafka, pipeline Bronze / Silver / Gold (Delta), graphes | [docs/rapport_jalon2.pdf](docs/rapport_jalon2.pdf) |
 
 Technologies : Apache Spark 3.5, Kafka (KRaft), Delta Lake, MinIO, GraphFrames, GraphX (Scala), Docker Compose, Jupyter, Python 3.11.
 
 Organisation du depot : `data/` (generation et validation des donnees), `producer/` (producteur Kafka), `pipeline/` (traitements Spark),
 `graphframes/` et `graphx/` (graphes), `notebooks/` (Jupyter), `docker/` (cluster), `tests/`, `reports/` (preuves d'execution) et `docs/`.
 
-## Organisation en binome et branches
+## Organisation en binome
 
-Le projet est realise en binome. Chaque membre a sa propre branche Git, a cote de `main` et des branches de jalon :
-
-| Branche | Role |
-|---|---|
-| `main` | Version stable et partagee : le code est fusionne ici apres revue |
-| `personne1` | Travail de la Personne 1 (Data Engineering) |
-| `personne2` | Travail de la Personne 2 (Data Analytics) |
-| `jalon1`, `jalon2` | Livrables rendus pour chaque jalon |
-
-**Pourquoi une branche par personne ?**
-
-- **Travailler en parallele** sans se marcher dessus : la Personne 1 construit l'infrastructure et le pipeline pendant que la
-  Personne 2 prepare les donnees, la validation et l'analyse des graphes.
-- **Garder `main` propre** : seul du code relu et fonctionnel y arrive, ce qui evite de casser le cluster ou les notebooks de l'autre.
-- **Eviter les conflits de fusion** : chacun modifie ses propres fichiers, et les points communs (schemas, chemins MinIO) sont definis ensemble.
-- **Tracer la contribution de chacun** : l'historique de chaque branche montre ce que chaque membre a realise.
-- **Relire le travail de l'autre** avant de fusionner dans `main`, comme dans une equipe de data engineering.
-
-## Repartition
+Le projet est realise en binome, avec une repartition des roles. `main` est la branche de reference et contient la version finale.
+Les branches `personne1`, `personne2`, `jalon1` et `jalon2` sont des instantanes (tous au meme commit du 6 decembre 2026, ancetre de `main`) :
+elles ne sont plus mises a jour et ne contiennent donc pas les derniers correctifs. Le travail de chaque membre se lit dans le suivi des taches
+et dans les prefixes de commits (`Partie N (P1)` / `Partie N (P2)`).
 
 | | Personne 1 | Personne 2 |
 |---|---|---|
 | Role | Data Engineering | Data Analytics |
 | Perimetre | Infrastructure, Kafka, Spark, streaming, stockage | Donnees, validation, GraphFrames, GraphX, visualisation |
-| Branche | `personne1` | `personne2` |
 | Suivi des taches | [docs/personne1/TACHES.md](docs/personne1/TACHES.md) | [docs/personne2/TACHES.md](docs/personne2/TACHES.md) |
 
 ## Workflow Git
 
-1. Chacun travaille sur sa branche (`personne1` ou `personne2`).
-2. Commits prefixes : `Partie N (P1): ...` ou `Partie N (P2): ...`.
-3. Fusion reguliere vers `main` apres revue de l'autre membre.
-4. Schemas, noms de colonnes et chemins MinIO sont definis ensemble (voir `docs/`).
+1. Commits prefixes par partie et par role : `Partie N (P1): ...` ou `Partie N (P2): ...`.
+2. Le code partage est fusionne dans `main` apres relecture de l'autre membre.
+3. Schemas, noms de colonnes et chemins MinIO sont definis ensemble (voir `docs/`).
+4. Tests unitaires : `pip install -r requirements-dev.txt && pytest` (execute aussi par la CI GitHub Actions).
 
 ## Lancement
 
 ```bash
 cd docker
-cp .env.example .env     # si 9000/9001 sont pris : MINIO_API_PORT=9010, MINIO_CONSOLE_PORT=9011
+cp .env.example .env     # puis remplacer les CHANGER_MOI (obligatoire) ; si 9000/9001 sont pris : MINIO_API_PORT=9010, MINIO_CONSOLE_PORT=9011
 docker compose -f docker-compose.yml -f docker-compose.storage.yml up -d --build
 bash ../tests/check_storage.sh      # 7 controles (MinIO, bucket lake, Jupyter, Spark)
 ```
@@ -98,12 +82,11 @@ Interfaces : Spark Master http://localhost:8080 - Jupyter http://localhost:8888 
 - [Partie 1 - Environnement](docs/partie1_environnement.md)
 - [Schema des donnees](docs/schema_donnees.md)
 - [Cluster : DAG, stages, RDD](docs/partie_cluster_dag.md)
-- [Partie 4 - Streaming](docs/partie4_streaming.md)
-- [Partie 5 - Delta Lake](docs/partie5_delta.md) et [pipeline (Personne 1)](docs/personne1/PIPELINE.md)
-- [Partie 6 - Graphes](docs/partie6_graphes.md)
+- Parties 4 a 6 (streaming, Delta Lake, graphes) : voir [le rapport du jalon 2](docs/rapport_jalon2.pdf), les docstrings de `pipeline/` et `graphframes/`, et les preuves de `reports/`
 - [Rapport de projet (PDF, 5 pages)](docs/rapport_pedali.pdf)
+- [Scenario de soutenance](docs/soutenance_demo.md)
 
-## Jalon 1 (Parties 1 a 3) - branche `jalon1`
+## Jalon 1 (Parties 1 a 3)
 
 Donnees au format du sujet (voir [schema](docs/schema_donnees.md)) ; rapport : [docs/rapport_jalon1.pdf](docs/rapport_jalon1.pdf).
 
@@ -113,7 +96,7 @@ bash scripts/load_history.sh                       # historique -> s3a://lake/br
 # notebooks a executer dans Jupyter (http://localhost:8888) : 01, 02, 02b, 03, 03b
 ```
 
-## Jalon 2 (Parties 4 a 6) - branche `jalon2`
+## Jalon 2 (Parties 4 a 6)
 
 ```bash
 # Partie 4 : streaming Kafka (console, JSON Bronze, comptages, watermark) - le producteur envoie en parallele

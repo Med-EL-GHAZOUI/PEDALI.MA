@@ -2,11 +2,11 @@
 
 ## Services
 
-| Service | URL | Identifiants (dev) |
+| Service | URL | Identifiants |
 |---|---|---|
-| MinIO API (S3) | http://localhost:9000 | minioadmin / minioadmin123 |
+| MinIO API (S3) | http://localhost:9000 | `MINIO_ROOT_USER` / `MINIO_ROOT_PASSWORD` (docker/.env) |
 | Console MinIO | http://localhost:9001 | idem |
-| Jupyter | http://localhost:8888/?token=pedali | token `pedali` |
+| Jupyter | http://localhost:8888 | `JUPYTER_TOKEN` (docker/.env) |
 | Spark UI (driver) | http://localhost:4040 | - |
 
 Bucket cree automatiquement : `lake` (couches `bronze/`, `silver/`, `gold/` creees par le pipeline).

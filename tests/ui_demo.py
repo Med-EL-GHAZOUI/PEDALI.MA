@@ -3,11 +3,13 @@
 
 Usage (Jupyter) : python tests/ui_demo.py [secondes_d_attente]
 """
+import os
 import sys
 import time
 
-sys.path.append("/home/jovyan/work/pipeline")
-sys.path.append("/home/jovyan/work/data")
+WORK = os.environ.get("PEDALI_WORK", "/home/jovyan/work")   # racine du projet dans le conteneur Jupyter
+sys.path.append(os.path.join(WORK, "pipeline"))
+sys.path.append(os.path.join(WORK, "data"))
 from pedali_spark import get_spark
 import df_analysis as da
 import rdd_analysis

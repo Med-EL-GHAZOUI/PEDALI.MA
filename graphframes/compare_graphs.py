@@ -3,10 +3,12 @@
 Lit s3a://lake/gold/graph_analysis (ecrit par graph_analysis.py puis GraphAnalysis.scala) et la couche Silver.
 Usage (Jupyter) : python graphframes/compare_graphs.py
 """
+import os
 import json
 import sys
 
-sys.path.insert(0, "/home/jovyan/work/pipeline")
+WORK = os.environ.get("PEDALI_WORK", "/home/jovyan/work")   # racine du projet dans le conteneur Jupyter
+sys.path.insert(0, os.path.join(WORK, "pipeline"))
 from pedali_spark import get_spark
 from pyspark.sql import functions as F
 

@@ -9,11 +9,13 @@ Les evenements dupliques (meme trip_id et meme statut) sont supprimes par un red
 
 Usage (dans Jupyter / le cluster) : python pipeline/rdd_analysis.py
 """
+import os
 import json
 import sys
 
 HISTORY = "s3a://lake/bronze/history/trips_history.jsonl"
-LOCAL = "file:///home/jovyan/work/data/trips_history.jsonl"
+WORK = os.environ.get("PEDALI_WORK", "/home/jovyan/work")   # racine du projet dans le conteneur Jupyter
+LOCAL = f"file://{WORK}/data/trips_history.jsonl"
 
 
 def run(spark, path: str = HISTORY) -> dict:
@@ -45,7 +47,7 @@ def run(spark, path: str = HISTORY) -> dict:
 
 
 if __name__ == "__main__":
-    sys.path.append("/home/jovyan/work/pipeline")
+    sys.path.append(os.path.join(WORK, "pipeline"))
     from pedali_spark import get_spark
     spark = get_spark("pedali-02-rdd")
     for k, v in run(spark).items():
